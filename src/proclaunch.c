@@ -8,7 +8,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Склейка argv в командную строку строго по правилам экранирования Windows */
 static char *build_cmdline(const char *const argv[]) {
     size_t total_len = 0;
     for (size_t i = 0; argv[i] != NULL; ++i) {
@@ -40,16 +39,13 @@ static char *build_cmdline(const char *const argv[]) {
                 }
 
                 if (*s == '\0') {
-                    /* Слеши в самом конце перед закрывающей кавычкой — удваиваем */
                     for (size_t k = 0; k < backslashes * 2; ++k) *p++ = '\\';
                     break;
                 } else if (*s == '"') {
-                    /* Слеши перед внутренней кавычкой — удваиваем + экранируем кавычку */
                     for (size_t k = 0; k < backslashes * 2 + 1; ++k) *p++ = '\\';
                     *p++ = '"';
                     s++;
                 } else {
-                    /* Обычные слеши перед другими символами — оставляем как есть */
                     for (size_t k = 0; k < backslashes; ++k) *p++ = '\\';
                     *p++ = *s++;
                 }
@@ -228,12 +224,12 @@ int pl_poll(pl_process *proc, int *exit_code) {
     }
 
     if (res == 0) {
-        return 0; /* Ещё работает */
+        return 0; 
     }
 
     proc->pid = 0;
     if (exit_code) *exit_code = parse_status(status);
-    return 1; /* Завершился */
+    return 1;
 }
 
 #endif
